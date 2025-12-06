@@ -1,0 +1,4 @@
+networks but compose better
+    docker network create webnet    
+    docker run -d --name api --network webnet -p 8080:8080 api    
+    docker run -d --name webapp --network webnet -p 8081:80 webapp
