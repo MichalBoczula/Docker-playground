@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./be
+      dockerfile: dockerfile
+    container_name: env-backend
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./fe
+      dockerfile: dockerfile
+    container_name: env-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
